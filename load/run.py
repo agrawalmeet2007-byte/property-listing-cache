@@ -43,8 +43,8 @@ def measure(mode):
             result = json.loads(run.stdout.split("K6_RESULT ")[1].splitlines()[0])
             result["cache"] = metrics()
             stats = result["cache"]
-            assert result["requests"] == 2400 and result["checks"] == 1
-            assert stats["hits"] + stats["misses"] + stats["bypass"] == 2400
+            assert result["requests"] == 24000 and result["checks"] == 1
+            assert stats["hits"] + stats["misses"] + stats["bypass"] == 24000
             print("MEASURED", json.dumps(result), flush=True)
             (evidence / (mode+".json")).write_text(json.dumps(result,indent=2))
         finally:
