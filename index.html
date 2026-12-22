@@ -1,0 +1,53 @@
+<!doctype html><html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#213832;font:16px system-ui}header{background:#183b34;color:white}main,header div{max-width:1080px;margin:auto;padding:22px 32px}header div,form,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1,h2{font:normal 40px Georgia;margin:8px 0}h2{font-size:28px}p{line-height:1.5}small{font-size:14px}form{justify-content:flex-start;align-items:end}select,input,button{display:block;padding:10px 14px;background:white;border:1px solid #98ab9d;border-radius:5px;color:inherit;font:inherit;margin-top:5px}button{color:white;background:#195140;border-color:#195140;cursor:pointer}button:hover{background:#356e58}#feedback{color:#a04325;font-weight:600}section{margin-top:24px;padding:20px 0;border-top:1px solid #b9c9bd}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{border-bottom:1px solid #d5dacf;padding:11px 10px}th{font-size:14px;color:#49605c}.scroll{overflow:auto}#metrics{font-variant-numeric:tabular-nums}#info{color:#ddebce}#editor{margin-top:14px}#price{max-width:190px}
+</style>
+<header><div><h1>Property desk</h1><span id="info">Local demo · Sample listings</span></div></header>
+<main><form id="filters"><label>City<select id="city"><option>Pune</option><option>Mumbai</option><option>Bengaluru</option><option>Ahmedabad</option><option>Hyderabad</option></select></label>
+<label>Transaction<select id="kind"><option value="rent">Rent</option><option value="resale">Resale</option></select></label>
+<button>Refresh listings</button></form>
+<section><div class="line"><h2 id="heading">Available homes</h2><strong id="metrics"></strong></div>
+<p id="feedback" role="status"></p>
+<form id="editor"><label>Property ID<input id="listing" type="number" min="1" value="1" required></label><label>Asking price in ₹<input id="price" type="number" min="1" required></label><button>Save price</button></form>
+<p id="detail"></p></section>
+<div class="scroll"><table><thead><tr><th>Property</th><th>Locality</th><th>Bedrooms</th><th>Asking price</th><th>Last update</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Repeat a search to see a cache hit. Saving a price refreshes all three views.</p></main>
+<script>
+const $=id=>document.getElementById(id);
+async function get(path,options){
+ const r=await fetch(path,options);
+ const data=await r.json();
+ if(!r.ok)throw Error(data.error);
+ return [data,r.headers.get('X-Cache')];
+}
+async function render(saved=false,reset=false){
+ const city=$('city').value,kind=$('kind').value;
+ const [rows,search]=await get('/listings?city='+city+'&kind='+kind);
+ if(reset && rows.length)$('listing').value=rows[0].id;
+ const [item,detail]=await get('/listings/'+$('listing').value);
+ const [groups,stats]=await get('/overview');
+ const group=groups.find(g=>g.city===city&&g.kind===kind);
+ $('heading').textContent=city+' · '+(group?.available||'0')+' available';
+ $('metrics').textContent='Starting at '+(group?.starting||'—');
+ $('price').value=item.price;
+ $('detail').textContent='#'+item.id+' · '+item.area+', '+item.city+' · '+item.asking+' · '+item.updated;
+ $('feedback').textContent=(saved?'Saved. ':'')+'Search '+search+'   /   Details '+detail+'   /   Overview '+stats;
+ $('rows').replaceChildren(...rows.map(r=>{
+  const tr=document.createElement('tr');
+  for(const v of ['#'+r.id,r.area,r.rooms,r.asking,r.updated]){
+   const cell=tr.insertCell();cell.textContent=v;
+  }return tr;
+ }));
+}
+function fail(e){$('feedback').textContent=e.message}
+$('filters').onsubmit=e=>{e.preventDefault();render(false,true).catch(fail)};
+$('editor').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+ await get('/listings/'+$('listing').value,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({price:Number($('price').value)})});
+ await render(true);
+ }catch(e){fail(e)}
+};
+render(false,true).catch(fail);
+</script></html>

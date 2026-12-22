@@ -1,0 +1,22 @@
+name: Cache tests and k6 comparison
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: 'v0.54.0'
+      - run: python load/run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k6-comparison
+          path: evidence/*.json
