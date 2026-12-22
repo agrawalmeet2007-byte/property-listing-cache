@@ -33,8 +33,13 @@ def measure(mode):
                     time.sleep(.1)
             else:
                 raise RuntimeError("Server did not start in time")
-            run = subprocess.run(["k6","run","--quiet","-e","MODE="+mode,"load/compare.js"],
-                                 cwd=root, check=True, text=True, capture_output=True)
+            command = ["k6","run","--quiet","-e","MODE="+mode,"load/compare.js"]
+            if "--docker" in sys.argv:
+                command = ["docker","run","--rm","--network","host","-v",f"{root}:/project:ro",
+                           "-w","/project","grafana/k6:0.54.0",*command[1:]]
+            run = subprocess.run(command,cwd=root,text=True,capture_output=True)
+            if run.returncode:
+                raise RuntimeError(run.stderr + run.stdout)
             result = json.loads(run.stdout.split("K6_RESULT ")[1].splitlines()[0])
             result["cache"] = metrics()
             stats = result["cache"]

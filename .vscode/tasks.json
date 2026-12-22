@@ -1,0 +1,17 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {
+      "type":"process", "label":"Start Property desk",
+      "command":"python3", "windows":{"command":"py"},
+      "args":["app.py"], "options":{"cwd":"${workspaceFolder}"},
+      "group":{"kind":"build","isDefault":true}, "problemMatcher":[]
+    },
+    {
+      "type":"process", "label":"Run cache tests",
+      "command":"python3", "windows":{"command":"py"},
+      "args":["-m","unittest","-v"], "options":{"cwd":"${workspaceFolder}"},
+      "group":{"kind":"test","isDefault":true}, "problemMatcher":[]
+    }
+  ]
+}

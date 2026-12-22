@@ -12,10 +12,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest -v
-      - uses: grafana/setup-k6-action@v1
-        with:
-          k6-version: 'v0.54.0'
-      - run: python load/run.py
+      - run: docker pull grafana/k6:0.54.0
+      - run: python load/run.py --docker
       - uses: actions/upload-artifact@v4
         with:
           name: k6-comparison

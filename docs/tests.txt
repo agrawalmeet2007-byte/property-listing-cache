@@ -1,0 +1,16 @@
+test_concurrent_cold_key_loads_once (test_cache.CacheTests.test_concurrent_cold_key_loads_once) ... ok
+test_expiry_at_exact_deadline (test_cache.CacheTests.test_expiry_at_exact_deadline) ... ok
+test_loader_failure_does_not_poison_key (test_cache.CacheTests.test_loader_failure_does_not_poison_key) ... ok
+test_lru_bound (test_cache.CacheTests.test_lru_bound) ... ok
+test_slow_reader_cannot_restore_old_price (test_cache.CacheTests.test_slow_reader_cannot_restore_old_price) ... ok
+test_disabled_cache_reads_sqlite_each_time (test_cache.ListingTests.test_disabled_cache_reads_sqlite_each_time) ... ok
+test_empty_search_repopulates (test_cache.ListingTests.test_empty_search_repopulates) ... ok
+test_failed_edit_preserves_valid_entry (test_cache.ListingTests.test_failed_edit_preserves_valid_entry) ... ok
+test_indian_grouping_and_ist (test_cache.ListingTests.test_indian_grouping_and_ist) ... ok
+test_price_refreshes_all_dependent_screens (test_cache.ListingTests.test_price_refreshes_all_dependent_screens) ... ok
+test_withdrawal_refills_page_and_relisting_restores_it (test_cache.ListingTests.test_withdrawal_refills_page_and_relisting_restores_it) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.237s
+
+OK
