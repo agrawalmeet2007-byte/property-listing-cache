@@ -1,0 +1,60 @@
+{
+  "source": "https://github.com/agrawalmeet2007-byte/property-listing-cache/actions/runs/51026668804",
+  "job": 157539941609,
+  "k6": "0.54.0",
+  "virtual_users": 8,
+  "results": [
+    {
+      "mode": "before",
+      "requests": 2400,
+      "rps": 1369.197771924319,
+      "failures": 0,
+      "checks": 1,
+      "duration_ms": {
+        "p(99)": 15.539558049999984,
+        "max": 19.112117,
+        "avg": 4.411744453750006,
+        "med": 3.0922935000000003,
+        "p(95)": 11.95106985
+      },
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "waits": 0,
+        "evictions": 0,
+        "expired": 0,
+        "invalidations": 0,
+        "discarded": 0,
+        "bypass": 2400,
+        "entries": 0,
+        "pending": 0
+      }
+    },
+    {
+      "mode": "after",
+      "requests": 2400,
+      "rps": 2190.6936136877866,
+      "failures": 0,
+      "checks": 1,
+      "duration_ms": {
+        "avg": 0.7872149395833353,
+        "med": 0.6862955,
+        "p(95)": 1.7915576499999974,
+        "p(99)": 2.511507789999999,
+        "max": 10.089205
+      },
+      "cache": {
+        "hits": 2391,
+        "misses": 9,
+        "waits": 7,
+        "evictions": 0,
+        "expired": 0,
+        "invalidations": 0,
+        "discarded": 0,
+        "bypass": 0,
+        "entries": 9,
+        "pending": 0
+      }
+    }
+  ]
+}
